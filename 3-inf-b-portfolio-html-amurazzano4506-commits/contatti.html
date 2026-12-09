@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti | Andrea Murazzano - Il mio portfolio scolastico</title>
+  <meta name="description" content="Contatta Andrea Murazzano: scrivigli una mail dal modulo oppure seguilo su Instagram e Facebook.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Intestazione: logo e menu (uguale in tutte le pagine) -->
+  <header class="site-header">
+    <a class="logo" href="index.html">Andrea Murazzano</a>
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chi-sono.html">Chi sono</a></li>
+        <li><a href="passioni.html">Passioni</a></li>
+        <li><a href="competenze.html">Competenze</a></li>
+        <li><a href="progetti.html">Progetti</a></li>
+        <li><a href="contatti.html" aria-current="page">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenuto principale della pagina -->
+  <main>
+
+    <!-- Titolo della pagina -->
+    <section class="page-title">
+      <h1>Contattami</h1>
+    </section>
+
+    <!-- Introduzione -->
+    <section class="section">
+      <div class="text-block">
+        <h2>Parliamone</h2>
+        <p>Hai una domanda, una proposta o vuoi semplicemente fare due chiacchiere? Scrivimi o seguimi sui social.</p>
+      </div>
+    </section>
+
+    <!-- Modulo, email e social -->
+    <section class="section">
+      <div class="contact-grid">
+
+        <!-- Colonna sinistra: modulo di contatto -->
+        <article class="card">
+          <h3>Scrivimi un messaggio</h3>
+          <form action="mailto:a.murazzano.4506@vallauri.edu?subject=Messaggio%20dal%20portfolio" method="post" enctype="text/plain">
+
+            <div class="form-campo">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required>
+            </div>
+
+            <div class="form-campo">
+              <label for="email">La tua email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-campo">
+              <label for="messaggio">Messaggio</label>
+              <textarea id="messaggio" name="messaggio" rows="6" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Invia messaggio</button>
+            <p class="form-nota">Il modulo apre il tuo programma di posta con il messaggio già compilato: da lì dovrai premere Invia.</p>
+          </form>
+        </article>
+
+        <!-- Colonna destra: email diretta e social -->
+        <div class="contact-side">
+
+          <article class="card">
+            <h3>Email diretta</h3>
+            <p><a href="mailto:a.murazzano.4506@vallauri.edu">a.murazzano.4506@vallauri.edu</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Seguimi sui social</h3>
+            <div class="social">
+              <a class="btn btn-secondary" href="https://www.instagram.com/murazzano17/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (si apre in una nuova scheda)">Instagram</a>
+              <a class="btn btn-secondary" href="https://www.facebook.com/profile.php?id=100093074873693" target="_blank" rel="noopener noreferrer" aria-label="Facebook (si apre in una nuova scheda)">Facebook</a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Piè di pagina -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Andrea Murazzano &ndash; Progetto scolastico realizzato con HTML5 e CSS3</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,615 @@
+/* ==========================================================
+   PORTFOLIO PERSONALE - Andrea Murazzano
+   Foglio di stile unico per tutte le pagine
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABILI (palette, font, spaziature)
+   ---------------------------------------------------------- */
+:root {
+  /* Palette */
+  --colore-blu-notte: #0f1b2d;   /* header, footer, titoli */
+  --colore-sfondo: #f7f8fa;      /* sfondo delle pagine */
+  --colore-testo: #222b38;       /* testo principale */
+  --colore-accento: #1fb6a6;     /* pulsanti, dettagli, elementi su sfondo scuro */
+  --colore-link: #0b756b;        /* link su sfondo chiaro (più scuro per la leggibilità) */
+  --colore-blu-medio: #17304f;   /* seconda tonalità di blu per i gradienti */
+  --colore-grigio-chiaro: #e2e6ec; /* sfondo delle barre dei livelli */
+  --colore-bordo: #7b8696;       /* bordo dei campi del modulo (contrasto sufficiente) */
+  --colore-bianco: #ffffff;      /* card e testo su sfondo scuro */
+
+  /* Tipografia: font di sistema, nessuna libreria esterna */
+  --font-base: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Spaziature (multipli di una base, per un ritmo regolare) */
+  --spazio-s: 0.5rem;
+  --spazio-m: 1rem;
+  --spazio-l: 2rem;
+  --spazio-xl: 4rem;
+
+  /* Altri valori riusabili */
+  --larghezza-max: 1100px;       /* larghezza massima del contenuto (la useremo nel prossimo commit) */
+  --raggio: 12px;                /* angoli arrotondati di card e pulsanti */
+}
+
+
+/* ----------------------------------------------------------
+   2. RESET MINIMO
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ----------------------------------------------------------
+   3. STILI DI BASE (testo, immagini, link)
+   ---------------------------------------------------------- */
+body {
+  font-family: var(--font-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--colore-testo);
+  background-color: var(--colore-sfondo);
+
+  /* Layout a colonna a tutta altezza: serve a tenere il footer in fondo */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--colore-blu-notte);
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--colore-link);
+}
+
+/* Evidenzia l'elemento selezionato con la tastiera (accessibilità) */
+:focus-visible {
+  outline: 3px solid var(--colore-accento);
+  outline-offset: 3px;
+}
+
+
+/* ----------------------------------------------------------
+   4. HEADER E MENU DI NAVIGAZIONE
+   Approccio mobile-first: gli stili base sono per lo smartphone,
+   poi la Media Query li adatta agli schermi più grandi.
+   ---------------------------------------------------------- */
+.site-header {
+  background-color: var(--colore-blu-notte);
+  padding: var(--spazio-m);
+  display: flex;
+  flex-direction: column;      /* smartphone: logo sopra, menu sotto */
+  align-items: center;
+  gap: var(--spazio-m);
+}
+
+.logo {
+  color: var(--colore-bianco);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav ul {
+  list-style: none;            /* toglie i pallini dell'elenco */
+  display: flex;               /* le voci si dispongono in riga */
+  flex-wrap: wrap;             /* se non c'è spazio vanno a capo */
+  justify-content: center;
+  gap: var(--spazio-s);
+}
+
+.main-nav a {
+  display: block;              /* l'area cliccabile include il padding */
+  padding: var(--spazio-s) 0.75rem;
+  color: var(--colore-bianco);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* Voce sotto il mouse o pagina in cui ci si trova */
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--colore-accento);
+  border-bottom-color: var(--colore-accento);
+}
+
+/* Schermi da 768px in su (tablet e desktop): logo a sinistra, menu a destra */
+@media (min-width: 768px) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--spazio-m) var(--spazio-l);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   5. SEZIONE HERO (blocco di benvenuto della Home)
+   ---------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, var(--colore-blu-notte), var(--colore-blu-medio));
+  color: var(--colore-bianco);
+  text-align: center;
+  padding: var(--spazio-xl) var(--spazio-m);
+}
+
+/* Titolo: la dimensione si adatta alla larghezza dello schermo */
+.hero h1 {
+  color: var(--colore-bianco);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-bottom: var(--spazio-m);
+}
+
+.hero-subtitle {
+  color: var(--colore-accento);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 600;
+  margin-bottom: var(--spazio-m);
+}
+
+/* Righe di testo non troppo lunghe e centrate nel blocco */
+.hero p {
+  max-width: 45rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Su tablet e desktop il blocco respira di più */
+@media (min-width: 768px) {
+  .hero {
+    padding: 6rem var(--spazio-l);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   6. SEZIONE ANTEPRIMA E CARD (CSS Grid)
+   ---------------------------------------------------------- */
+.preview,
+.section {
+  max-width: var(--larghezza-max);   /* il contenuto non si allarga all'infinito */
+  margin: 0 auto;                    /* e resta centrato nella pagina */
+  padding: var(--spazio-xl) var(--spazio-m);
+}
+
+.preview h2,
+.section h2 {
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: var(--spazio-l);
+}
+
+/* Contenitore delle card: griglia a una colonna su smartphone */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-l);
+}
+
+.card {
+  display: flex;                     /* dentro la card: elementi in colonna */
+  flex-direction: column;
+  background-color: var(--colore-bianco);
+  padding: var(--spazio-l);
+  border-radius: var(--raggio);
+  border-top: 4px solid var(--colore-accento);
+  box-shadow: 0 2px 10px rgba(15, 27, 45, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);       /* la card si solleva leggermente */
+  box-shadow: 0 8px 20px rgba(15, 27, 45, 0.15);
+}
+
+.card h3 {
+  margin-bottom: var(--spazio-s);
+}
+
+.card p {
+  margin-bottom: var(--spazio-m);
+}
+
+.card a {
+  margin-top: auto;                  /* spinge il link in fondo alla card */
+  font-weight: 600;
+}
+
+/* Tablet e desktop: tre card affiancate */
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Per chi preferisce meno animazioni (impostazione del sistema operativo) */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   7. FOOTER
+   ---------------------------------------------------------- */
+/* Il contenuto principale occupa tutto lo spazio libero:
+   così il footer resta in fondo anche nelle pagine corte */
+main {
+  flex: 1;
+}
+
+.site-footer {
+  background-color: var(--colore-blu-notte);
+  color: var(--colore-bianco);
+  text-align: center;
+  font-size: 0.9rem;
+  padding: var(--spazio-l) var(--spazio-m);
+}
+
+
+/* ----------------------------------------------------------
+   8. PAGINE INTERNE (elementi comuni a tutte le pagine tranne la Home)
+   ---------------------------------------------------------- */
+
+/* Fascia con il titolo della pagina: come l'hero, ma più bassa */
+.page-title {
+  background: linear-gradient(135deg, var(--colore-blu-notte), var(--colore-blu-medio));
+  text-align: center;
+  padding: var(--spazio-l) var(--spazio-m);
+}
+
+.page-title h1 {
+  color: var(--colore-bianco);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Due sezioni consecutive: niente doppio spazio fra l'una e l'altra */
+.section + .section {
+  padding-top: 0;
+}
+
+/* Blocco di testo con larghezza di lettura comoda, centrato */
+.text-block {
+  max-width: 45rem;
+  margin: 0 auto;
+}
+
+.text-block h2 {
+  margin-bottom: var(--spazio-m);
+}
+
+/* Nelle card senza link, l'ultimo paragrafo non lascia spazio in più */
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    padding: var(--spazio-xl) var(--spazio-l);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   9. PAGINA PASSIONI
+   ---------------------------------------------------------- */
+
+/* Riquadro per l'immagine di ogni card.
+   Funziona sia come segnaposto colorato (<div>) sia con una foto (<img>) */
+.card-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;                  /* riquadro quadrato: tutti uguali, qualunque sia la foto */
+  object-fit: cover;                    /* la foto riempie il riquadro senza deformarsi */
+  border-radius: calc(var(--raggio) / 2);
+  margin-bottom: var(--spazio-m);
+  background: linear-gradient(135deg, var(--colore-blu-medio), var(--colore-accento));
+}
+
+/* Le foto verticali vengono ritagliate in un quadrato: scegliamo quale parte mostrare */
+.foto-sci {
+  object-position: center 70%;          /* più in basso: funivia, rifugio e pista */
+}
+
+.foto-viaggi {
+  object-position: center 40%;          /* più in alto: cupole e minareti */
+}
+
+/* Griglia delle passioni: 1 colonna su smartphone, 2 su tablet, 3 su desktop */
+@media (min-width: 768px) {
+  .cards-passioni {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-passioni {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   10. PAGINA COMPETENZE
+   ---------------------------------------------------------- */
+
+/* Griglia con due sole card affiancate (le lingue) */
+@media (min-width: 768px) {
+  .cards-due {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Blocco del livello linguistico, sempre in fondo alla card */
+.livello {
+  margin-top: auto;
+}
+
+.card .livello-testo {
+  font-weight: 600;
+  color: var(--colore-blu-notte);
+  margin-bottom: var(--spazio-s);
+}
+
+/* Barra: la "pista" grigia e il riempimento verde acqua */
+.barra {
+  height: 10px;
+  background-color: var(--colore-grigio-chiaro);
+  border-radius: 999px;            /* estremità completamente arrotondate */
+  overflow: hidden;                /* il riempimento non esce dai bordi arrotondati */
+}
+
+.barra-riempimento {
+  height: 100%;
+  background-color: var(--colore-accento);
+  border-radius: 999px;
+}
+
+/* Posizione del livello sulla scala A1-C2 (sei gradini) */
+.livello-a2 {
+  width: 33.33%;                   /* 2 gradini su 6 */
+}
+
+.livello-b1 {
+  width: 50%;                      /* 3 gradini su 6 */
+}
+
+/* Nota esplicativa sotto le card */
+.nota {
+  max-width: 45rem;
+  margin: var(--spazio-l) auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+
+/* ----------------------------------------------------------
+   11. PAGINA PROGETTI - TAPPE DEL PERCORSO A CARD
+   Smartphone: 1 colonna. Tablet: 2 colonne. Desktop: 4 colonne.
+   ---------------------------------------------------------- */
+.timeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-l);
+  counter-reset: tappa;              /* azzera il contatore delle tappe */
+}
+
+.timeline-step {
+  counter-increment: tappa;          /* a ogni tappa il contatore sale di 1 */
+  display: flex;
+  flex-direction: column;
+  background-color: var(--colore-bianco);
+  padding: var(--spazio-l);
+  border-top: 4px solid var(--colore-accento);
+  border-radius: var(--raggio);
+  box-shadow: 0 2px 10px rgba(15, 27, 45, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timeline-step:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 27, 45, 0.15);
+}
+
+/* Cerchio numerato in cima a ogni card */
+.timeline-step::before {
+  content: counter(tappa);           /* mostra il valore del contatore: 1, 2, 3, 4 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--spazio-m);
+  background-color: var(--colore-accento);
+  color: var(--colore-blu-notte);
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.timeline-step h3 {
+  font-size: 1.35rem;
+  margin-bottom: var(--spazio-s);
+}
+
+/* Ultima tappa (il sogno): in evidenza, con lo stesso gradiente dell'hero */
+.timeline-step:last-child {
+  background: linear-gradient(135deg, var(--colore-blu-notte), var(--colore-blu-medio));
+  color: var(--colore-bianco);
+}
+
+.timeline-step:last-child h3 {
+  color: var(--colore-bianco);
+}
+
+/* Tablet: due card per riga */
+@media (min-width: 768px) {
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: le quattro tappe in un'unica riga */
+@media (min-width: 1024px) {
+  .timeline {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Per chi preferisce meno animazioni */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step {
+    transition: none;
+  }
+
+  .timeline-step:hover {
+    transform: none;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   12. PAGINA CONTATTI (modulo, pulsanti, social)
+   ---------------------------------------------------------- */
+
+/* Pulsanti: stile base (verde acqua) e variante scura */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--colore-accento);
+  color: var(--colore-blu-notte);
+  font: inherit;                     /* il <button> eredita il font del sito */
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid var(--colore-accento);
+  border-radius: var(--raggio);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--colore-blu-notte);
+  border-color: var(--colore-blu-notte);
+  color: var(--colore-bianco);
+}
+
+.btn-secondary {
+  background-color: var(--colore-blu-notte);
+  border-color: var(--colore-blu-notte);
+  color: var(--colore-bianco);
+}
+
+.btn-secondary:hover {
+  background-color: var(--colore-accento);
+  border-color: var(--colore-accento);
+  color: var(--colore-blu-notte);
+}
+
+/* Disposizione: smartphone in colonna, desktop modulo + colonna laterale */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spazio-l);
+  align-items: start;
+}
+
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-l);
+}
+
+/* Nella pagina contatti le card non si sollevano: chi scrive non deve vedere il modulo "muoversi" */
+.contact-grid .card:hover {
+  transform: none;
+  box-shadow: 0 2px 10px rgba(15, 27, 45, 0.08);
+}
+
+.contact-grid .card a {
+  overflow-wrap: anywhere;           /* l'indirizzo email lungo va a capo invece di uscire dalla card */
+}
+
+/* Campi del modulo */
+.form-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: var(--spazio-m);
+}
+
+.form-campo label {
+  font-weight: 600;
+  color: var(--colore-blu-notte);
+}
+
+.form-campo input,
+.form-campo textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: var(--colore-testo);
+  background-color: var(--colore-bianco);
+  border: 2px solid var(--colore-bordo);
+  border-radius: 8px;
+}
+
+.form-campo textarea {
+  min-height: 8rem;
+  resize: vertical;                  /* si può allungare, non allargare */
+}
+
+.form-campo input:focus,
+.form-campo textarea:focus {
+  border-color: var(--colore-link);
+}
+
+.form-nota {
+  margin-top: var(--spazio-m);
+  font-size: 0.9rem;
+}
+
+/* Pulsanti social affiancati; su schermi stretti vanno a capo */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spazio-s);
+}
+
+.social .btn {
+  flex: 1 1 8rem;                    /* crescono per occupare lo spazio, minimo 8rem */
+  margin-top: 0;                     /* annulla il margin-top: auto delle card */
+}
+
+/* Tablet e desktop: modulo a sinistra (più largo), email e social a destra */
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
